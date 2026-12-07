@@ -1,0 +1,107 @@
+{
+ "event": {
+  "id": "e09",
+  "at": "2026-12-12T08:00",
+  "type": "posting_revised",
+  "file": "p1-v3.md",
+  "user_reply": "approve",
+  "note": "주최 측 대회 취소"
+ },
+ "profile": "seoa",
+ "gates": [
+  {
+   "gate": "재수집",
+   "pass": true,
+   "detail": "리비전 3"
+  },
+  {
+   "gate": "중복 묶음",
+   "pass": true,
+   "detail": "묶음 p1, 구성 ['p1', 'p1-linkareer']"
+  },
+  {
+   "gate": "형식",
+   "pass": true,
+   "detail": "제목, 주최, 마감, 접수 주소 있음"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "read_posting",
+   "args": {
+    "posting_id": "p1"
+   }
+  },
+  {
+   "name": "read_previous",
+   "args": {
+    "posting_id": "p1"
+   }
+  },
+  {
+   "name": "check_eligibility",
+   "args": {
+    "posting_id": "p1"
+   }
+  },
+  {
+   "name": "delete_calendar_event",
+   "args": {
+    "posting_id": "p1",
+    "note": "주최 사정으로 인한 대회 취소 공지 확인 (12-12)"
+   }
+  }
+ ],
+ "approvals": [
+  {
+   "tool": "delete_calendar_event",
+   "args": {
+    "posting_id": "p1",
+    "note": "주최 사정으로 인한 대회 취소 공지 확인 (12-12)"
+   },
+   "reply": "approve",
+   "why": ""
+  }
+ ],
+ "executed": [
+  {
+   "tool": "delete_calendar_event",
+   "posting_id": "p1",
+   "date": ""
+  }
+ ],
+ "posting": {
+  "id": "p1",
+  "source": "요즘것들",
+  "title": "2026 대전 AI 에이전트 해커톤",
+  "org": "AIFactory",
+  "deadline": "2026-12-23 18:00"
+ },
+ "verify": {
+  "evidence_ok": [
+   "[공지 12-12] 주최 사정으로 이번 대회는 취소되었습니다.",
+   "접수된 신청은 모두 무효 처리합니다."
+  ],
+  "evidence_dropped": []
+ },
+ "action": "notify",
+ "kind": "reversal",
+ "fact": "대회 취소",
+ "message": "[공고 취소 알림]\n2026 대전 AI 에이전트 해커톤이 주최 사정으로 취소되었습니다.\n기존에 등록된 12월 23일 마감 일정을 삭제합니다.\n준비 중이셨다면 다른 공고를 바로 찾아보겠습니다.",
+ "reason": "주최 사정으로 인해 대회가 취소되었음을 확인했습니다. 이미 등록된 캘린더 일정을 삭제 제안합니다.",
+ "evidence": [
+  "[공지 12-12] 주최 사정으로 이번 대회는 취소되었습니다.",
+  "접수된 신청은 모두 무효 처리합니다."
+ ],
+ "decided_by": "LLM 판단",
+ "ms": 87438,
+ "calendar": [
+  {
+   "pid": "p1",
+   "title": "",
+   "date": "",
+   "status": "deleted",
+   "at": "2026-12-12T08:00"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "id": "doyun",
+  "name": "한도윤",
+  "who": "대전에서 혼자 일하는 AI 개발자. 낮에는 외주 개발, 저녁과 주말에 공모전을 준비한다.",
+  "goal": "분기마다 수상 가능성이 있는 공모전 4건에 출품한다.",
+  "preference": "작동하는 데모를 내는 개발형 대회를 문서형보다 먼저 본다.",
+  "facts": {"age": 41, "region": "대전", "status": ["개인사업자", "직장인"], "team": "개인", "weekly_hours": 10},
+  "rules": {"min_won_per_hour": 10000, "prefer_format": "개발형", "notify_now_days": 3}
+}

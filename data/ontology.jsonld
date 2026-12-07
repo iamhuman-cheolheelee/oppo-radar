@@ -1,0 +1,33 @@
+{
+ "@context": {"op": "https://example.org/oppo#", "rdfs": "http://www.w3.org/2000/01/rdf-schema#"},
+ "@graph": [
+  {"@id": "op:Eligibility", "@type": "rdfs:Class"},
+  {"@id": "op:AgeLimit", "rdfs:subClassOf": "op:Eligibility", "op:aliases": ["만 \\d+세 이하", "만\\d+세 이하", "\\d+세 이하"]},
+  {"@id": "op:Youth", "rdfs:subClassOf": "op:AgeLimit", "op:aliases": ["청년", "청년층"], "op:maxAge": 39},
+  {"@id": "op:Student", "rdfs:subClassOf": "op:Eligibility", "op:aliases": ["대학생", "대학\\(원\\)생", "대학원생", "재학생", "휴학생"], "op:status": ["대학생", "대학원생"]},
+  {"@id": "op:PreFounder", "rdfs:subClassOf": "op:Eligibility", "op:aliases": ["예비창업자", "예비 창업자"], "op:status": ["예비창업자"]},
+  {"@id": "op:BizOwner", "rdfs:subClassOf": "op:Eligibility", "op:aliases": ["창업 7년 이내", "개인사업자", "사업자"], "op:status": ["개인사업자"]},
+  {"@id": "op:Resident", "rdfs:subClassOf": "op:Eligibility", "op:aliases": ["(\\S+) 거주", "(\\S+) 소재"]},
+  {"@id": "op:Anyone", "rdfs:subClassOf": "op:Eligibility", "op:aliases": ["제한 없음", "누구나", "관심 있는 누구나"]},
+  {"@id": "op:Participation", "@type": "rdfs:Class"},
+  {"@id": "op:Solo", "rdfs:subClassOf": "op:Participation", "op:aliases": ["개인 참가", "개인 또는 팀", "1인"]},
+  {"@id": "op:TeamRequired", "rdfs:subClassOf": "op:Participation", "op:aliases": ["팀 필수", "\\d+인 이상 팀", "\\d+~\\d+인 팀"]},
+  {"@id": "op:SubmissionFormat", "@type": "rdfs:Class"},
+  {"@id": "op:Build", "rdfs:subClassOf": "op:SubmissionFormat", "op:aliases": ["소스", "데모", "해커톤", "개발", "시제품"]},
+  {"@id": "op:Document", "rdfs:subClassOf": "op:SubmissionFormat", "op:aliases": ["기획서", "아이디어", "제안서", "보고서"]},
+  {"@id": "op:Leaderboard", "rdfs:subClassOf": "op:SubmissionFormat", "op:aliases": ["리더보드", "정확도 순위", "public score"]},
+  {"@id": "op:Status", "@type": "rdfs:Class"},
+  {"@id": "op:Open", "rdfs:subClassOf": "op:Status"},
+  {"@id": "op:Revised", "rdfs:subClassOf": "op:Status", "op:aliases": ["정정", "연장", "변경"]},
+  {"@id": "op:Cancelled", "rdfs:subClassOf": "op:Status", "op:aliases": ["취소", "중단", "무기한 연기"]},
+  {"@id": "op:hasEligibility", "@type": "rdf:Property", "rdfs:domain": "op:Posting", "rdfs:range": "op:Eligibility"},
+  {"@id": "op:hasParticipation", "@type": "rdf:Property", "rdfs:domain": "op:Posting", "rdfs:range": "op:Participation"},
+  {"@id": "op:hasFormat", "@type": "rdf:Property", "rdfs:domain": "op:Posting", "rdfs:range": "op:SubmissionFormat"},
+  {"@id": "op:hostedBy", "@type": "rdf:Property", "rdfs:domain": "op:Posting", "rdfs:range": "op:Organization"},
+  {"@id": "op:sameContestAs", "@type": "rdf:Property", "rdfs:domain": "op:Posting", "rdfs:range": "op:Posting"},
+  {"@id": "op:enteredBy", "@type": "rdf:Property", "rdfs:domain": "op:Contest", "rdfs:range": "op:Person"}
+ ],
+ "shapes": [
+  {"id": "PostingShape", "required": ["title", "org", "deadline", "apply_url"], "message": "공고에 제목, 주최, 마감, 접수 주소가 있어야 판단한다"}
+ ]
+}

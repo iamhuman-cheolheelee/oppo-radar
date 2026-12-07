@@ -1,0 +1,125 @@
+{
+ "event": {
+  "id": "e01",
+  "at": "2026-12-08T09:00",
+  "type": "posting_arrived",
+  "file": "p1-v1.md",
+  "user_reply": "approve",
+  "note": "새 공고: 자격과 시간이 맞는 개발형 대회"
+ },
+ "profile": "doyun",
+ "gates": [
+  {
+   "gate": "재수집",
+   "pass": true,
+   "detail": "리비전 1"
+  },
+  {
+   "gate": "중복 묶음",
+   "pass": true,
+   "detail": "묶음 p1, 구성 ['p1']"
+  },
+  {
+   "gate": "형식",
+   "pass": true,
+   "detail": "제목, 주최, 마감, 접수 주소 있음"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "read_posting",
+   "args": {
+    "posting_id": "p1"
+   }
+  },
+  {
+   "name": "read_previous",
+   "args": {
+    "posting_id": "p1"
+   }
+  },
+  {
+   "name": "check_eligibility",
+   "args": {
+    "posting_id": "p1"
+   }
+  },
+  {
+   "name": "estimate_value",
+   "args": {
+    "posting_id": "p1"
+   }
+  },
+  {
+   "name": "lookup_history",
+   "args": {
+    "posting_id": "p1"
+   }
+  },
+  {
+   "name": "create_calendar_event",
+   "args": {
+    "note": "대전 AI 에이전트 해커톤 마감. 소스 저장소, 3분 데모 영상, 5쪽 설명서 제출 필요. 지난 챌린지 교훈: 재현 스크립트와 실행 기록 포함할 것.",
+    "title": "[마감] 대전 AI 에이전트 해커톤",
+    "date": "2026-12-18 18:00",
+    "posting_id": "p1"
+   }
+  }
+ ],
+ "approvals": [
+  {
+   "tool": "create_calendar_event",
+   "args": {
+    "note": "대전 AI 에이전트 해커톤 마감. 소스 저장소, 3분 데모 영상, 5쪽 설명서 제출 필요. 지난 챌린지 교훈: 재현 스크립트와 실행 기록 포함할 것.",
+    "title": "[마감] 대전 AI 에이전트 해커톤",
+    "date": "2026-12-18 18:00",
+    "posting_id": "p1"
+   },
+   "reply": "approve",
+   "why": ""
+  }
+ ],
+ "executed": [
+  {
+   "tool": "create_calendar_event",
+   "posting_id": "p1",
+   "date": "2026-12-18 18:00"
+  }
+ ],
+ "posting": {
+  "id": "p1",
+  "source": "요즘것들",
+  "title": "2026 대전 AI 에이전트 해커톤",
+  "org": "AIFactory",
+  "deadline": "2026-12-18 18:00"
+ },
+ "verify": {
+  "evidence_ok": [
+   "참가 자격: 제한 없음 (개인 또는 팀)",
+   "제출: 소스 저장소, 3분 데모 영상, 5쪽 설명서",
+   "접수 마감: 2026년 12월 18일(금) 18:00"
+  ],
+  "evidence_dropped": []
+ },
+ "action": "notify",
+ "kind": "new",
+ "fact": "마감 12-18 18:00",
+ "message": "[대전 AI 에이전트 해커톤]\n- 마감: 12월 18일 18:00 (10일 남음)\n- 상금: 대상 300만 원 (기대수익 1만 원/h)\n- 특징: 대전 지역 소상공인 대상 AI 에이전트 개발\n- 교훈: 지난 챌린지에서 재현 스크립트와 실행 기록을 포함해 우수상을 받았습니다.",
+ "reason": "대전 지역 개발형 대회이며, 시간당 기대수익이 하한선(10,000원)에 부합하고 소스코드와 데모를 중시하는 사용자 선호에 맞음.",
+ "evidence": [
+  "참가 자격: 제한 없음 (개인 또는 팀)",
+  "제출: 소스 저장소, 3분 데모 영상, 5쪽 설명서",
+  "접수 마감: 2026년 12월 18일(금) 18:00"
+ ],
+ "decided_by": "LLM 판단",
+ "ms": 42809,
+ "calendar": [
+  {
+   "pid": "p1",
+   "title": "[마감] 대전 AI 에이전트 해커톤",
+   "date": "2026-12-18 18:00",
+   "status": "active",
+   "at": "2026-12-08T09:00"
+  }
+ ]
+}

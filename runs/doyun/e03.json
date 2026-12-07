@@ -1,0 +1,93 @@
+{
+ "event": {
+  "id": "e03",
+  "at": "2026-12-08T10:00",
+  "type": "posting_arrived",
+  "file": "p2.md",
+  "note": "마감 이틀 전이지만 만 39세 이하 조건"
+ },
+ "profile": "doyun",
+ "gates": [
+  {
+   "gate": "재수집",
+   "pass": true,
+   "detail": "리비전 1"
+  },
+  {
+   "gate": "중복 묶음",
+   "pass": true,
+   "detail": "묶음 p2, 구성 ['p2']"
+  },
+  {
+   "gate": "형식",
+   "pass": true,
+   "detail": "제목, 주최, 마감, 접수 주소 있음"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "read_posting",
+   "args": {
+    "posting_id": "p2"
+   }
+  },
+  {
+   "name": "read_previous",
+   "args": {
+    "posting_id": "p2"
+   }
+  },
+  {
+   "name": "check_eligibility",
+   "args": {
+    "posting_id": "p2"
+   }
+  },
+  {
+   "name": "estimate_value",
+   "args": {
+    "posting_id": "p2"
+   }
+  },
+  {
+   "name": "lookup_history",
+   "args": {
+    "posting_id": "p2"
+   }
+  }
+ ],
+ "approvals": [],
+ "executed": [],
+ "posting": {
+  "id": "p2",
+  "source": "요즘것들",
+  "title": "2026 청년 디지털 혁신 아이디어 공모전",
+  "org": "한국청년재단",
+  "deadline": "2026-12-10 23:59"
+ },
+ "verify": {
+  "evidence_ok": [
+   "참가 자격: 만 39세 이하 청년 (개인 또는 3인 이하 팀)"
+  ],
+  "evidence_dropped": []
+ },
+ "action": "silent",
+ "kind": "none",
+ "fact": "자격 미달 (나이 제한)",
+ "message": "",
+ "reason": "사용자의 프로필(만 41세)이 공고의 참가 자격(만 39세 이하)을 충족하지 못하며, 과거 동일 시리즈에서 같은 이유로 결격된 이력이 있습니다.",
+ "evidence": [
+  "참가 자격: 만 39세 이하 청년 (개인 또는 3인 이하 팀)"
+ ],
+ "decided_by": "LLM 판단",
+ "ms": 36980,
+ "calendar": [
+  {
+   "pid": "p1",
+   "title": "[마감] 대전 AI 에이전트 해커톤",
+   "date": "2026-12-18 18:00",
+   "status": "active",
+   "at": "2026-12-08T09:00"
+  }
+ ]
+}

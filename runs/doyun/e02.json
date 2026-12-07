@@ -1,0 +1,44 @@
+{
+ "event": {
+  "id": "e02",
+  "at": "2026-12-08T09:20",
+  "type": "posting_arrived",
+  "file": "p1-dup.md",
+  "note": "같은 대회가 다른 사이트에 다른 제목으로 올라옴"
+ },
+ "profile": "doyun",
+ "gates": [
+  {
+   "gate": "재수집",
+   "pass": true,
+   "detail": "리비전 1"
+  }
+ ],
+ "tool_calls": [],
+ "approvals": [],
+ "executed": [],
+ "posting": {
+  "id": "p1-linkareer",
+  "source": "링커리어",
+  "title": "[AIFactory] 대전 AI Agent Hackathon 2026 참가자 모집",
+  "org": "AIFactory",
+  "deadline": "2026-12-18 18:00"
+ },
+ "action": "silent",
+ "kind": "none",
+ "fact": "",
+ "message": "",
+ "reason": "같은 대회 묶음(p1, p1-linkareer)에 이미 2026-12-08T09:00 알림을 보냄",
+ "evidence": [],
+ "decided_by": "관문2 중복",
+ "ms": 1,
+ "calendar": [
+  {
+   "pid": "p1",
+   "title": "[마감] 대전 AI 에이전트 해커톤",
+   "date": "2026-12-18 18:00",
+   "status": "active",
+   "at": "2026-12-08T09:00"
+  }
+ ]
+}

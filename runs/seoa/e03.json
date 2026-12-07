@@ -1,0 +1,116 @@
+{
+ "event": {
+  "id": "e03",
+  "at": "2026-12-08T10:00",
+  "type": "posting_arrived",
+  "file": "p2.md",
+  "note": "마감 이틀 전이지만 만 39세 이하 조건"
+ },
+ "profile": "seoa",
+ "gates": [
+  {
+   "gate": "재수집",
+   "pass": true,
+   "detail": "리비전 1"
+  },
+  {
+   "gate": "중복 묶음",
+   "pass": true,
+   "detail": "묶음 p2, 구성 ['p2']"
+  },
+  {
+   "gate": "형식",
+   "pass": true,
+   "detail": "제목, 주최, 마감, 접수 주소 있음"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "read_posting",
+   "args": {
+    "posting_id": "p2"
+   }
+  },
+  {
+   "name": "read_previous",
+   "args": {
+    "posting_id": "p2"
+   }
+  },
+  {
+   "name": "check_eligibility",
+   "args": {
+    "posting_id": "p2"
+   }
+  },
+  {
+   "name": "estimate_value",
+   "args": {
+    "posting_id": "p2"
+   }
+  },
+  {
+   "name": "lookup_history",
+   "args": {
+    "posting_id": "p2"
+   }
+  },
+  {
+   "name": "create_calendar_event",
+   "args": {
+    "title": "[마감] 청년 디지털 혁신 아이디어 공모전",
+    "posting_id": "p2",
+    "note": "아이디어 기획서 A4 5매 제출. 3인 팀 구성 가능. 마감 3일 이내로 즉시 검토 필요.",
+    "date": "2026-12-10 23:59"
+   }
+  }
+ ],
+ "approvals": [
+  {
+   "tool": "create_calendar_event",
+   "args": {
+    "title": "[마감] 청년 디지털 혁신 아이디어 공모전",
+    "posting_id": "p2",
+    "note": "아이디어 기획서 A4 5매 제출. 3인 팀 구성 가능. 마감 3일 이내로 즉시 검토 필요.",
+    "date": "2026-12-10 23:59"
+   },
+   "reply": "reject",
+   "why": ""
+  }
+ ],
+ "executed": [],
+ "posting": {
+  "id": "p2",
+  "source": "요즘것들",
+  "title": "2026 청년 디지털 혁신 아이디어 공모전",
+  "org": "한국청년재단",
+  "deadline": "2026-12-10 23:59"
+ },
+ "verify": {
+  "evidence_ok": [
+   "참가 자격: 만 39세 이하 청년 (개인 또는 3인 이하 팀)",
+   "접수 마감: 2026년 12월 10일(목) 23:59"
+  ],
+  "evidence_dropped": []
+ },
+ "action": "notify",
+ "kind": "new",
+ "fact": "마감 12-10 23:59",
+ "message": "서아님, 마감이 이틀 남은 긴급 공고입니다!\n- 2026 청년 디지털 혁신 아이디어 공모전\n- 12/10(목) 23:59 마감 (A4 5매 기획서)\n- 3인 팀 가능하여 동료분들과 바로 착수 가능합니다.\n- 지난 시리즈에서 나이 제한으로 탈락한 사례가 있으나, 서아님 팀은 모두 자격 충족합니다.",
+ "reason": "마감이 3일 이내로 임박했으며, 3인 팀 구성이 가능하여 연구실 동료들과 즉시 준비할 수 있는 조건입니다.",
+ "evidence": [
+  "참가 자격: 만 39세 이하 청년 (개인 또는 3인 이하 팀)",
+  "접수 마감: 2026년 12월 10일(목) 23:59"
+ ],
+ "decided_by": "LLM 판단",
+ "ms": 52007,
+ "calendar": [
+  {
+   "pid": "p1",
+   "title": "[마감] 대전 AI 에이전트 해커톤",
+   "date": "2026-12-18 18:00",
+   "status": "active",
+   "at": "2026-12-08T09:00"
+  }
+ ]
+}

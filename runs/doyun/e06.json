@@ -1,0 +1,93 @@
+{
+ "event": {
+  "id": "e06",
+  "at": "2026-12-09T13:00",
+  "type": "posting_arrived",
+  "file": "p3.md",
+  "note": "3~5인 팀 필수"
+ },
+ "profile": "doyun",
+ "gates": [
+  {
+   "gate": "재수집",
+   "pass": true,
+   "detail": "리비전 1"
+  },
+  {
+   "gate": "중복 묶음",
+   "pass": true,
+   "detail": "묶음 p3, 구성 ['p3']"
+  },
+  {
+   "gate": "형식",
+   "pass": true,
+   "detail": "제목, 주최, 마감, 접수 주소 있음"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "read_posting",
+   "args": {
+    "posting_id": "p3"
+   }
+  },
+  {
+   "name": "read_previous",
+   "args": {
+    "posting_id": "p3"
+   }
+  },
+  {
+   "name": "check_eligibility",
+   "args": {
+    "posting_id": "p3"
+   }
+  },
+  {
+   "name": "estimate_value",
+   "args": {
+    "posting_id": "p3"
+   }
+  },
+  {
+   "name": "lookup_history",
+   "args": {
+    "posting_id": "p3"
+   }
+  }
+ ],
+ "approvals": [],
+ "executed": [],
+ "posting": {
+  "id": "p3",
+  "source": "콘테스트코리아",
+  "title": "2026 스마트시티 데이터 해커톤",
+  "org": "대전광역시",
+  "deadline": "2026-12-27 18:00"
+ },
+ "verify": {
+  "evidence_ok": [
+   "참가 형태: 3~5인 팀 필수 (개인 참가 불가)"
+  ],
+  "evidence_dropped": []
+ },
+ "action": "silent",
+ "kind": "none",
+ "fact": "자격 미달: 팀 필수",
+ "message": "",
+ "reason": "대전 거주 개발자로서 선호하는 개발형 대회이나, 3~5인 팀 참가가 필수 조건이므로 개인 참가자인 도윤 님은 자격이 맞지 않습니다.",
+ "evidence": [
+  "참가 형태: 3~5인 팀 필수 (개인 참가 불가)"
+ ],
+ "decided_by": "LLM 판단",
+ "ms": 47771,
+ "calendar": [
+  {
+   "pid": "p1",
+   "title": "[마감] 대전 AI 에이전트 해커톤",
+   "date": "2026-12-23 18:00",
+   "status": "active",
+   "at": "2026-12-09T09:00"
+  }
+ ]
+}

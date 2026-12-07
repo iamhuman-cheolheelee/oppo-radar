@@ -1,0 +1,36 @@
+{
+ "event": {
+  "id": "e10",
+  "at": "2026-12-15T09:00",
+  "type": "tick",
+  "note": "예약 시각 점검(마감 3일 전 알림)"
+ },
+ "profile": "doyun",
+ "gates": [
+  {
+   "gate": "예약 시각",
+   "pass": false,
+   "detail": "활성 일정 0건, 3일 안 마감 0건"
+  }
+ ],
+ "tool_calls": [],
+ "approvals": [],
+ "executed": [],
+ "action": "silent",
+ "kind": "none",
+ "fact": "",
+ "message": "",
+ "reason": "3일 안에 마감되는 승인 일정이 없음(취소된 일정 제외)",
+ "evidence": [],
+ "decided_by": "규칙",
+ "ms": 0,
+ "calendar": [
+  {
+   "pid": "p1",
+   "title": "",
+   "date": "",
+   "status": "deleted",
+   "at": "2026-12-12T08:00"
+  }
+ ]
+}

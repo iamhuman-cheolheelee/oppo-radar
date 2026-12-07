@@ -1,0 +1,95 @@
+{
+ "event": {
+  "id": "e07",
+  "at": "2026-12-09T15:00",
+  "type": "posting_arrived",
+  "file": "p4.md",
+  "note": "자격은 맞지만 상금이 작다"
+ },
+ "profile": "doyun",
+ "gates": [
+  {
+   "gate": "재수집",
+   "pass": true,
+   "detail": "리비전 1"
+  },
+  {
+   "gate": "중복 묶음",
+   "pass": true,
+   "detail": "묶음 p4, 구성 ['p4']"
+  },
+  {
+   "gate": "형식",
+   "pass": true,
+   "detail": "제목, 주최, 마감, 접수 주소 있음"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "read_posting",
+   "args": {
+    "posting_id": "p4"
+   }
+  },
+  {
+   "name": "read_previous",
+   "args": {
+    "posting_id": "p4"
+   }
+  },
+  {
+   "name": "check_eligibility",
+   "args": {
+    "posting_id": "p4"
+   }
+  },
+  {
+   "name": "estimate_value",
+   "args": {
+    "posting_id": "p4"
+   }
+  },
+  {
+   "name": "lookup_history",
+   "args": {
+    "posting_id": "p4"
+   }
+  }
+ ],
+ "approvals": [],
+ "executed": [],
+ "posting": {
+  "id": "p4",
+  "source": "요즘것들",
+  "title": "우리 동네 생활 불편 아이디어 공모",
+  "org": "대전정보문화산업진흥원",
+  "deadline": "2026-12-30 18:00"
+ },
+ "verify": {
+  "evidence_ok": [
+   "제출: 아이디어 기획서 A4 2매",
+   "시상: 우수 10만 원 상품권 3명"
+  ],
+  "evidence_dropped": []
+ },
+ "action": "hold",
+ "kind": "new",
+ "fact": "마감 12-30 18:00",
+ "message": "",
+ "reason": "자격은 충족하나, 문서형 아이디어 공모전이며 시간당 기대수익(562원)이 하한선(10,000원)에 크게 못 미칩니다.",
+ "evidence": [
+  "제출: 아이디어 기획서 A4 2매",
+  "시상: 우수 10만 원 상품권 3명"
+ ],
+ "decided_by": "LLM 판단",
+ "ms": 54164,
+ "calendar": [
+  {
+   "pid": "p1",
+   "title": "[마감] 대전 AI 에이전트 해커톤",
+   "date": "2026-12-23 18:00",
+   "status": "active",
+   "at": "2026-12-09T09:00"
+  }
+ ]
+}

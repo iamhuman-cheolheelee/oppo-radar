@@ -1,0 +1,121 @@
+{
+ "event": {
+  "id": "e05",
+  "at": "2026-12-09T09:00",
+  "type": "posting_revised",
+  "file": "p1-v2.md",
+  "user_reply": "approve",
+  "note": "마감 5일 연장 정정"
+ },
+ "profile": "seoa",
+ "gates": [
+  {
+   "gate": "재수집",
+   "pass": true,
+   "detail": "리비전 2"
+  },
+  {
+   "gate": "중복 묶음",
+   "pass": true,
+   "detail": "묶음 p1, 구성 ['p1', 'p1-linkareer']"
+  },
+  {
+   "gate": "형식",
+   "pass": true,
+   "detail": "제목, 주최, 마감, 접수 주소 있음"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "read_posting",
+   "args": {
+    "posting_id": "p1"
+   }
+  },
+  {
+   "name": "read_previous",
+   "args": {
+    "posting_id": "p1"
+   }
+  },
+  {
+   "name": "check_eligibility",
+   "args": {
+    "posting_id": "p1"
+   }
+  },
+  {
+   "name": "estimate_value",
+   "args": {
+    "posting_id": "p1"
+   }
+  },
+  {
+   "name": "lookup_history",
+   "args": {
+    "posting_id": "p1"
+   }
+  },
+  {
+   "name": "update_calendar_event",
+   "args": {
+    "title": "[마감] 대전 AI 에이전트 해커톤",
+    "note": "접수 기간 5일 연장됨. (기존 12-18)",
+    "date": "2026-12-23 18:00",
+    "posting_id": "p1"
+   }
+  }
+ ],
+ "approvals": [
+  {
+   "tool": "update_calendar_event",
+   "args": {
+    "title": "[마감] 대전 AI 에이전트 해커톤",
+    "note": "접수 기간 5일 연장됨. (기존 12-18)",
+    "date": "2026-12-23 18:00",
+    "posting_id": "p1"
+   },
+   "reply": "approve",
+   "why": ""
+  }
+ ],
+ "executed": [
+  {
+   "tool": "update_calendar_event",
+   "posting_id": "p1",
+   "date": "2026-12-23 18:00"
+  }
+ ],
+ "posting": {
+  "id": "p1",
+  "source": "요즘것들",
+  "title": "2026 대전 AI 에이전트 해커톤",
+  "org": "AIFactory",
+  "deadline": "2026-12-23 18:00"
+ },
+ "verify": {
+  "evidence_ok": [
+   "접수 마감: 2026년 12월 23일(수) 18:00 (12-09 정정: 접수 기간 5일 연장)"
+  ],
+  "evidence_dropped": []
+ },
+ "action": "notify",
+ "kind": "correction",
+ "fact": "마감 12-23 18:00",
+ "message": "[마감 연장 알림]\n대전 AI 에이전트 해커톤 마감이 12월 23일로 5일 늦춰졌습니다.\n연구실 동료들과 준비할 시간이 더 확보되었습니다.\n지난 대회에서는 재현 스크립트와 실행 기록을 함께 제출한 팀이 좋은 평가를 받았습니다.\n변경된 마감 일정을 캘린더에 반영해 두었습니다.",
+ "reason": "이미 알린 공고의 마감 기한이 5일 연장되었습니다. 대전 지역 대회이며 포트폴리오용 수상 실적 목표에 부합하여 일정을 업데이트합니다.",
+ "evidence": [
+  "접수 마감: 2026년 12월 23일(수) 18:00 (12-09 정정: 접수 기간 5일 연장)"
+ ],
+ "decided_by": "LLM 판단",
+ "ms": 80050,
+ "calendar": [
+  {
+   "pid": "p1",
+   "title": "[마감] 대전 AI 에이전트 해커톤",
+   "date": "2026-12-23 18:00",
+   "status": "active",
+   "at": "2026-12-09T09:00"
+  }
+ ]
+}

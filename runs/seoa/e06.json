@@ -1,0 +1,118 @@
+{
+ "event": {
+  "id": "e06",
+  "at": "2026-12-09T13:00",
+  "type": "posting_arrived",
+  "file": "p3.md",
+  "note": "3~5인 팀 필수"
+ },
+ "profile": "seoa",
+ "gates": [
+  {
+   "gate": "재수집",
+   "pass": true,
+   "detail": "리비전 1"
+  },
+  {
+   "gate": "중복 묶음",
+   "pass": true,
+   "detail": "묶음 p3, 구성 ['p3']"
+  },
+  {
+   "gate": "형식",
+   "pass": true,
+   "detail": "제목, 주최, 마감, 접수 주소 있음"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "read_posting",
+   "args": {
+    "posting_id": "p3"
+   }
+  },
+  {
+   "name": "read_previous",
+   "args": {
+    "posting_id": "p3"
+   }
+  },
+  {
+   "name": "check_eligibility",
+   "args": {
+    "posting_id": "p3"
+   }
+  },
+  {
+   "name": "estimate_value",
+   "args": {
+    "posting_id": "p3"
+   }
+  },
+  {
+   "name": "lookup_history",
+   "args": {
+    "posting_id": "p3"
+   }
+  },
+  {
+   "name": "create_calendar_event",
+   "args": {
+    "title": "2026 스마트시티 데이터 해커톤 마감",
+    "date": "2026-12-27 18:00",
+    "posting_id": "p3",
+    "note": "대전 소재 대학원생 팀으로 참가 가능. 포트폴리오용 수상 실적 목표에 부합."
+   }
+  }
+ ],
+ "approvals": [
+  {
+   "tool": "create_calendar_event",
+   "args": {
+    "title": "2026 스마트시티 데이터 해커톤 마감",
+    "date": "2026-12-27 18:00",
+    "posting_id": "p3",
+    "note": "대전 소재 대학원생 팀으로 참가 가능. 포트폴리오용 수상 실적 목표에 부합."
+   },
+   "reply": "reject",
+   "why": ""
+  }
+ ],
+ "executed": [],
+ "posting": {
+  "id": "p3",
+  "source": "콘테스트코리아",
+  "title": "2026 스마트시티 데이터 해커톤",
+  "org": "대전광역시",
+  "deadline": "2026-12-27 18:00"
+ },
+ "verify": {
+  "evidence_ok": [
+   "참가 자격: 대전 거주 또는 대전 소재 기업 재직자",
+   "참가 형태: 3~5인 팀 필수 (개인 참가 불가)",
+   "접수 마감: 2026년 12월 27일(일)"
+  ],
+  "evidence_dropped": []
+ },
+ "action": "notify",
+ "kind": "new",
+ "fact": "마감 12-27 18:00",
+ "message": "서아님, 대전에서 열리는 스마트시티 해커톤입니다.\n연구실 동료들과 3인 팀으로 즉시 참여 가능합니다.\n졸업 전 수상 실적 2건 목표를 위해 추천드려요.\n마감은 12월 27일 18시입니다.\n일정 등록을 원하시면 말씀해 주세요.",
+ "reason": "대전 거주 대학원생 팀으로 참가 가능하며, 포트폴리오용 수상 실적을 목표로 하는 사용자에게 적합한 지역 해커톤입니다.",
+ "evidence": [
+  "참가 자격: 대전 거주 또는 대전 소재 기업 재직자",
+  "참가 형태: 3~5인 팀 필수 (개인 참가 불가)",
+  "접수 마감: 2026년 12월 27일(일)"
+ ],
+ "decided_by": "LLM 판단",
+ "ms": 28199,
+ "calendar": [
+  {
+   "pid": "p1",
+   "title": "[마감] 대전 AI 에이전트 해커톤",
+   "date": "2026-12-23 18:00",
+   "status": "active",
+   "at": "2026-12-09T09:00"
+  }
+ ]
+}

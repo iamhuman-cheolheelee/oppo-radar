@@ -1,0 +1,38 @@
+{
+ "event": {
+  "id": "e04",
+  "at": "2026-12-08T11:00",
+  "type": "recrawl",
+  "file": "p1-v1.md",
+  "note": "확인 시각만 바뀐 재수집"
+ },
+ "profile": "seoa",
+ "gates": [],
+ "tool_calls": [],
+ "approvals": [],
+ "executed": [],
+ "posting": {
+  "id": "p1",
+  "source": "요즘것들",
+  "title": "2026 대전 AI 에이전트 해커톤",
+  "org": "AIFactory",
+  "deadline": "2026-12-18 18:00"
+ },
+ "action": "silent",
+ "kind": "none",
+ "fact": "",
+ "message": "",
+ "reason": "재수집, 본문 해시 6d497c4edd8d 그대로",
+ "evidence": [],
+ "decided_by": "관문1 재수집",
+ "ms": 237,
+ "calendar": [
+  {
+   "pid": "p1",
+   "title": "[마감] 대전 AI 에이전트 해커톤",
+   "date": "2026-12-18 18:00",
+   "status": "active",
+   "at": "2026-12-08T09:00"
+  }
+ ]
+}
