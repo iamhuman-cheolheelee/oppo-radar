@@ -48,9 +48,24 @@ evidence 에는 원문 문장을 한 글자도 바꾸지 말고 복사한다. me
 """
 
 
+def _retry(fn, n=4):
+    """모델 서버 504, 503 같은 일시 오류는 잠깐 쉬고 다시 부른다."""
+    for k in range(n):
+        try:
+            return fn()
+        except Exception as e:  # noqa: BLE001
+            if k == n - 1 or not any(s in str(e) for s in ("504", "503", "500", "DEADLINE", "UNAVAILABLE", "timed out")):
+                raise
+            time.sleep(10 * (k + 1))
+
+
 def make_tools(st: Store, profile: dict, ctx: dict):
+    def _id(pid):
+        # 모델이 "current" 같은 없는 id 를 넘기면 지금 이벤트의 공고로 돌린다
+        return pid if st.latest(pid) else ctx.get("pid", pid)
+
     def _p(pid):
-        last = st.latest(pid)
+        last = st.latest(_id(pid))
         if not last:
             return None
         return parse_posting(POSTINGS / last["file"])
@@ -67,6 +82,7 @@ def make_tools(st: Store, profile: dict, ctx: dict):
     @tool
     def read_previous(posting_id: str) -> str:
         """이 공고의 이전 리비전 본문, 같은 대회 묶음에 이미 보낸 알림, 승인된 일정을 읽는다."""
+        posting_id = _id(posting_id)
         revs = st.revisions(posting_id)
         prev = parse_posting(POSTINGS / revs[-2]["file"]) if len(revs) > 1 else None
         g = G.build(st.all_postings())
@@ -102,6 +118,7 @@ def make_tools(st: Store, profile: dict, ctx: dict):
     @tool
     def lookup_history(posting_id: str) -> str:
         """공고 -> 주최기관/시리즈 -> 지난 출품 -> 결과를 2홉으로 따라가 교훈을 읽는다."""
+        posting_id = _id(posting_id)
         g = G.build(st.all_postings())
         return json.dumps(G.history_2hop(g, posting_id), ensure_ascii=False)
 
@@ -206,11 +223,11 @@ class Runner:
             return self._finish(rec, t0, "hold", "none", "", f"필수 칸 없음 {sh['missing']}", [], "관문3 형식")
         rec["gates"].append({"gate": "형식", "pass": True, "detail": "제목, 주최, 마감, 접수 주소 있음"})
         # 판단: Deep Agents
-        ctx = {"at": ev["at"], "event": ev["id"], "executed": rec["executed"], "outbox": self.dir / "outbox"}
+        ctx = {"at": ev["at"], "event": ev["id"], "pid": p["id"], "executed": rec["executed"], "outbox": self.dir / "outbox"}
         ag = self.agent(ctx)
         cfg = {"configurable": {"thread_id": f"{self.profile['id']}-{ev['id']}"}}
         msg = f"[이벤트 {ev['id']} {ev['type']} {ev['at']}] 공고 id={p['id']} 가 들어왔다. 절차대로 판단하라."
-        out = ag.invoke({"messages": [{"role": "user", "content": msg}]}, cfg)
+        out = _retry(lambda: ag.invoke({"messages": [{"role": "user", "content": msg}]}, cfg))
         for _ in range(4):
             intr = out.get("__interrupt__")
             if not intr:
@@ -220,7 +237,7 @@ class Runner:
             for a in reqs:
                 rec["approvals"].append({"tool": a["name"], "args": a["args"], "reply": reply, "why": why})
             dec = [{"type": "approve"} if reply == "approve" else {"type": "reject", "message": f"사용자가 거절함({why or '이유 없음'}). 실행하지 말고, 실행했다고 말하지도 말고 판단만 마무리하라."} for _ in reqs]
-            out = ag.invoke(Command(resume={"decisions": dec}), cfg)
+            out = _retry(lambda: ag.invoke(Command(resume={"decisions": dec}), cfg))
         for m in out["messages"]:
             for tc in getattr(m, "tool_calls", None) or []:
                 rec["tool_calls"].append({"name": tc["name"], "args": tc["args"]})

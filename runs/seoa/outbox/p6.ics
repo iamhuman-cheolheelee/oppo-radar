@@ -1,0 +1,9 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+UID:p6@oppo
+DTSTART:20270108T180000
+SUMMARY:[마감] 대전 소상공인 AI 서비스 개발 공모전
+DESCRIPTION:대전신용보증재단 주최, AI 서비스 개발 공모전 마감. 팀원 2명과 협의 필요. 문의처: contest@example.org
+END:VEVENT
+END:VCALENDAR

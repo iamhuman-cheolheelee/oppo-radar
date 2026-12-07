@@ -47,8 +47,8 @@
   {
    "name": "delete_calendar_event",
    "args": {
-    "posting_id": "p1",
-    "note": "주최 사정으로 인한 대회 취소 공지 확인 (12-12)"
+    "note": "주최 사정으로 인한 대회 취소 공지 확인 (12-12)",
+    "posting_id": "p1"
    }
   }
  ],
@@ -56,8 +56,8 @@
   {
    "tool": "delete_calendar_event",
    "args": {
-    "posting_id": "p1",
-    "note": "주최 사정으로 인한 대회 취소 공지 확인 (12-12)"
+    "note": "주최 사정으로 인한 대회 취소 공지 확인 (12-12)",
+    "posting_id": "p1"
    },
    "reply": "approve",
    "why": ""
@@ -94,7 +94,7 @@
   "접수된 신청은 모두 무효 처리합니다."
  ],
  "decided_by": "LLM 판단",
- "ms": 87438,
+ "ms": 17191,
  "calendar": [
   {
    "pid": "p1",

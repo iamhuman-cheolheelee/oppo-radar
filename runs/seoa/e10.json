@@ -23,7 +23,7 @@
  "reason": "3일 안에 마감되는 승인 일정이 없음(취소된 일정 제외)",
  "evidence": [],
  "decided_by": "규칙",
- "ms": 1439,
+ "ms": 0,
  "calendar": [
   {
    "pid": "p1",

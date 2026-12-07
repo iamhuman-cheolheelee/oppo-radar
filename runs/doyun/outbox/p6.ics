@@ -1,0 +1,9 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+UID:p6@oppo
+DTSTART:20270108T180000
+SUMMARY:[마감] 대전 소상공인 AI 서비스 개발 공모전
+DESCRIPTION:대전 소상공인 AI 서비스 개발 공모전 마감. 작동하는 서비스 URL, 소스, 5쪽 설명서 제출 필요. 문의: contest@example.org
+END:VEVENT
+END:VCALENDAR
