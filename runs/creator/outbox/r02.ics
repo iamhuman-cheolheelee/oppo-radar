@@ -1,0 +1,9 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+UID:r02@oppo
+DTSTART:20261120T180000
+SUMMARY:[마감] 전남자치경찰 홍보 콘텐츠 공모전 (동영상/포스터)
+DESCRIPTION:이메일 접수(hyunm2@korea.kr), 압축파일명: 분야명-성명.zip
+END:VEVENT
+END:VCALENDAR

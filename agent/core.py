@@ -48,7 +48,7 @@ evidence 에는 원문 문장을 한 글자도 바꾸지 말고 복사한다. me
 """
 
 
-def _retry(fn, n=4):
+def _retry(fn, n=6):
     """모델 서버 504, 503 같은 일시 오류는 잠깐 쉬고 다시 부른다."""
     for k in range(n):
         try:
@@ -56,7 +56,7 @@ def _retry(fn, n=4):
         except Exception as e:  # noqa: BLE001
             if k == n - 1 or not any(s in str(e) for s in ("504", "503", "500", "DEADLINE", "UNAVAILABLE", "timed out")):
                 raise
-            time.sleep(10 * (k + 1))
+            time.sleep(20 * (k + 1))
 
 
 def make_tools(st: Store, profile: dict, ctx: dict):
@@ -165,7 +165,7 @@ def make_tools(st: Store, profile: dict, ctx: dict):
 def model():
     name = os.environ.get("OPPO_MODEL", "google_genai:gemini-3-flash-preview")
     from langchain.chat_models import init_chat_model
-    return init_chat_model(name, temperature=0, timeout=90, max_retries=3)
+    return init_chat_model(name, temperature=0, timeout=180, max_retries=3)
 
 
 def _norm(s):

@@ -1,0 +1,9 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+UID:r05@oppo
+DTSTART:20261207T235900
+SUMMARY:[마감] 서울 야간경제 활성화 해커톤 예선 기획안 제출
+DESCRIPTION:서울 열린데이터광장 데이터 1종 이상 필수 사용. 기획안 PDF 8쪽 이내 제출. 팀 병합 마감 동일.
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,125 @@
+{
+ "event": {
+  "id": "r02",
+  "at": "2026-11-10T09:00",
+  "type": "posting_arrived",
+  "file": "r02.md",
+  "user_reply": "approve",
+  "note": "제작자가 실제로 준비한 공고"
+ },
+ "profile": "creator",
+ "gates": [
+  {
+   "gate": "재수집",
+   "pass": true,
+   "detail": "리비전 1"
+  },
+  {
+   "gate": "중복 묶음",
+   "pass": true,
+   "detail": "묶음 r02, 구성 ['r02']"
+  },
+  {
+   "gate": "형식",
+   "pass": true,
+   "detail": "제목, 주최, 마감, 접수 주소 있음"
+  }
+ ],
+ "tool_calls": [
+  {
+   "name": "read_posting",
+   "args": {
+    "posting_id": "r02"
+   }
+  },
+  {
+   "name": "read_previous",
+   "args": {
+    "posting_id": "r02"
+   }
+  },
+  {
+   "name": "check_eligibility",
+   "args": {
+    "posting_id": "r02"
+   }
+  },
+  {
+   "name": "estimate_value",
+   "args": {
+    "posting_id": "r02"
+   }
+  },
+  {
+   "name": "lookup_history",
+   "args": {
+    "posting_id": "r02"
+   }
+  },
+  {
+   "name": "create_calendar_event",
+   "args": {
+    "posting_id": "r02",
+    "date": "2026-11-20 18:00",
+    "note": "이메일 접수(hyunm2@korea.kr), 압축파일명: 분야명-성명.zip",
+    "title": "[마감] 전남자치경찰 홍보 콘텐츠 공모전 (동영상/포스터)"
+   }
+  }
+ ],
+ "approvals": [
+  {
+   "tool": "create_calendar_event",
+   "args": {
+    "posting_id": "r02",
+    "date": "2026-11-20 18:00",
+    "note": "이메일 접수(hyunm2@korea.kr), 압축파일명: 분야명-성명.zip",
+    "title": "[마감] 전남자치경찰 홍보 콘텐츠 공모전 (동영상/포스터)"
+   },
+   "reply": "approve",
+   "why": ""
+  }
+ ],
+ "executed": [
+  {
+   "tool": "create_calendar_event",
+   "posting_id": "r02",
+   "date": "2026-11-20 18:00"
+  }
+ ],
+ "posting": {
+  "id": "r02",
+  "source": "전남광주통합특별시",
+  "title": "2026년 전남자치경찰 홍보 콘텐츠 공모전",
+  "org": "전남광주통합특별시",
+  "deadline": "2026-11-20 18:00"
+ },
+ "verify": {
+  "evidence_ok": [
+   "포스터‧동영상부문은 AI활용(ChatGPT, Gemini 등) 가능",
+   "접수 마감 : 11. 20.(금) 18:00 메일 도착분까지 유효"
+  ],
+  "evidence_dropped": [
+   "동영상 시상금(2,200천원) 최우수상 800천원"
+  ]
+ },
+ "action": "notify",
+ "kind": "new",
+ "fact": "마감 11-20 18:00",
+ "message": "전남자치경찰 홍보 콘텐츠 공모전입니다.\n동영상과 포스터 부문에 AI 활용이 공식 허용되어 제작 부담이 적습니다.\n작동 데모는 아니지만, 팀의 기획력을 영상으로 빠르게 풀어내기 좋습니다.\n마감이 10일 남았으니 주말을 활용해 동영상(1분 이내) 출품을 추천합니다.\n이메일 접수 시 압축파일명 규칙(분야명-성명.zip)을 꼭 확인하세요.",
+ "reason": "동영상 부문에서 AI 활용이 가능하며, 작동 데모 대신 영상/포스터로 참여할 수 있는 소액 아이디어 공모전입니다. 팀의 제작 역량을 활용하기 적합합니다.",
+ "evidence": [
+  "포스터‧동영상부문은 AI활용(ChatGPT, Gemini 등) 가능",
+  "접수 마감 : 11. 20.(금) 18:00 메일 도착분까지 유효"
+ ],
+ "decided_by": "LLM 판단",
+ "ms": 5985,
+ "calendar": [
+  {
+   "pid": "r02",
+   "title": "[마감] 전남자치경찰 홍보 콘텐츠 공모전 (동영상/포스터)",
+   "date": "2026-11-20 18:00",
+   "status": "active",
+   "at": "2026-11-10T09:00"
+  }
+ ]
+}

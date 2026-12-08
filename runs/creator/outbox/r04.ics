@@ -1,0 +1,9 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+UID:r04@oppo
+DTSTART:20261206T180000
+SUMMARY:[마감] 한전KPS AI 아이디어 공모
+DESCRIPTION:한전KPS AI 활용 전력설비 정비 및 안전지원 서비스 아이디어 공모 마감. 네이버 폼 접수: https://naver.me/5Z1tnsAk
+END:VEVENT
+END:VCALENDAR

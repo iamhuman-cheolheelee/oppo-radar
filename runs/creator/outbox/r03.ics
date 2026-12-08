@@ -1,0 +1,9 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+UID:r03@oppo
+DTSTART:20261203T180000
+SUMMARY:[마감] FiPA 3S 아이디어 공모전
+DESCRIPTION:FiPA 3S 아이디어 공모전 마감. AI 활용 업무 개선 또는 안전 신기술 제안 가능. 최대 2쪽 분량. 포상금은 온누리상품권 지급.
+END:VEVENT
+END:VCALENDAR
